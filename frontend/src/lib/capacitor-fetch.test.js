@@ -43,11 +43,11 @@ describe('native Coach transport timeouts', () => {
 
   // Android's own stack says "Dalvik/2.1.0 ..." otherwise, and Ollama Cloud's edge answers that
   // with a bare 403 before any key is read (#1948). The WebView's UA is not passed on natively.
-  it('names openGym in the User-Agent unless the caller set one (#1948)', async () => {
+  it('names Lock In in the User-Agent unless the caller set one (#1948)', async () => {
     native.platform = 'android'
     await nativeFetch('https://ollama.com/v1/models', { headers: { Authorization: 'Bearer k' } })
     const sent = native.request.mock.calls[0][0].headers
-    expect(sent['User-Agent']).toMatch(/^openGym\//)
+    expect(sent['User-Agent']).toMatch(/^LockIn\//)
     expect(sent.Authorization).toBe('Bearer k')
 
     native.request.mockClear()

@@ -316,7 +316,7 @@ export function activitiesFromHealthExport(text) {
   let m
   while ((m = re.exec(s))) {
     const tag = m[0]
-    if (/opengym/i.test(attr(tag, 'sourceName') || '')) continue
+    if (/opengym|lock ?in\b/i.test(attr(tag, 'sourceName') || '')) continue
     const sport = hkSportName(attr(tag, 'workoutActivityType'))
     if (NOT_ACTIVITY.has(sport)) continue
     const start = Date.parse(String(attr(tag, 'startDate') || '').replace(' ', 'T').replace(/ ([+-]\d{2})(\d{2})$/, '$1:$2'))
@@ -385,7 +385,7 @@ export function activitiesFromStravaExport(rows) {
     if (sport === 'gym' && /^\s*workout\s*$/i.test(type)) sport = sportOfName(title) || sport
     if (NOT_ACTIVITY.has(sport)) continue
     // api/integrations/providers/strava.js signs what it uploads
-    if (/logged with opengym/i.test(String(r[col('Activity Description')] ?? ''))) continue
+    if (/logged with (opengym|lock in)/i.test(String(r[col('Activity Description')] ?? ''))) continue
     const start = stravaStart(r[col('Activity Date')])
     if (!Number.isFinite(start)) continue
     const dist = Number(r[col('Distance')])

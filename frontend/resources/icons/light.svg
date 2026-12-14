@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
   <!-- openGym app icon "light", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
-  <rect width="512" height="512" fill="#ffffff"/>
-  <g fill="#65a30d">
-    <rect x="80" y="242" width="352" height="28"/>
-    <rect x="80" y="199" width="36" height="114"/>
-    <rect x="131" y="169" width="47" height="174"/>
-    <rect x="334" y="169" width="47" height="174"/>
-    <rect x="396" y="199" width="36" height="114"/>
+  <rect width="512" height="512" fill="#f4f3ee"/>
+  <g fill="#141412">
+    <rect x="88" y="160" width="60" height="192"/>
+    <rect x="172" y="196" width="36" height="120"/>
+    <rect x="208" y="238" width="96" height="36"/>
+    <rect x="304" y="196" width="36" height="120"/>
+    <rect x="364" y="160" width="60" height="192"/>
   </g>
 </svg>

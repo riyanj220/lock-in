@@ -1,0 +1,145 @@
+/* Lock In "Logbook" theme: ink on paper, one signal orange, ruled lines instead of cards.
+   Loaded after index.css and only overrides it, so the layout rules there stay as they are. A brand
+   skin is this file's first block: swap the tokens and the whole app follows. */
+
+:root {
+  --bg: #141412;
+  --bg-el: #191917;
+  --surface: #191917;
+  --surface-2: #252523;
+  --surface-3: #35352f;
+  --surface-raised: #252523;
+  --raised-line: rgba(244,243,238,.14);
+  --label: #f4f3ee;
+  --label-2: #a8a79f;
+  --label-3: rgba(244,243,238,.34);
+  --label-4: rgba(244,243,238,.18);
+  --label-dim: #a8a79f;
+  --sep: rgba(244,243,238,.22);
+  --sep-op: rgba(244,243,238,.16);
+  --rule: var(--label);
+  --r-sm: 2px; --r: 2px; --r-lg: 2px; --r-xl: 4px; --r-card: 0px;
+  --font-body: 'Archivo', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+:root[data-theme="light"] {
+  --bg: #f4f3ee;
+  --bg-el: #f4f3ee;
+  --surface: #f4f3ee;
+  --surface-2: #e9e7df;
+  --surface-3: #dbd9d0;
+  --surface-raised: #fbfaf6;
+  --raised-line: rgba(20,20,18,.18);
+  --label: #141412;
+  --label-2: #5c5b55;
+  --label-3: rgba(20,20,18,.34);
+  --label-4: rgba(20,20,18,.18);
+  --label-dim: #5c5b55;
+  --sep: rgba(20,20,18,.22);
+  --sep-op: rgba(20,20,18,.16);
+}
+
+/* signal orange is the brand accent, and the only colour that means "done" */
+:root[data-accent="brand"],
+:root[data-theme="light"][data-accent="brand"] {
+  --acc: #e8490f; --acc-2: #c23b09; --on-acc: #141412; --green: #e8490f; --on-green: #141412;
+  --acc-ink: #ff7441; --green-ink: #ff7441; --win-ink: #ff7441;
+}
+:root[data-theme="light"][data-accent="brand"] {
+  --acc-ink: #b23509; --green-ink: #b23509; --win-ink: #b23509;
+}
+
+body { font-family: var(--font-body); }
+
+/* ------------------------------------------------------------ headings -- */
+.hdr { border-bottom: 2px solid var(--rule); padding-bottom: 10px; }
+.hdr h1 {
+  font-stretch: 75%; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0; line-height: 1;
+}
+.hdr h1 .wordmark, .wordmark {
+  font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em;
+}
+.hdr h1 .wordmark { font-size: 1.375rem; }
+
+/* --------------------------------------------- sections, not cards ------- */
+.card {
+  background: transparent; border-radius: 0; padding: 14px 0 8px; margin-bottom: 16px;
+  border-top: 2px solid var(--rule);
+}
+.hdr + .card { border-top: 0; padding-top: 0; }
+.card h2 { text-transform: uppercase; font-stretch: 85%; }
+.card .big { font-stretch: 80%; font-weight: 700; }
+.fold-h {
+  background: transparent; border-radius: 0; padding-inline: 0; border-top: 2px solid var(--rule);
+}
+.fold.open > .fold-b > .card:first-child { border-top: 0; padding-top: 0; }
+
+.list:not(.ex-grid) { gap: 0; }
+.list:not(.ex-grid) > .item {
+  background: transparent; border-radius: 0; padding-inline: 0;
+  border-bottom: 1px solid var(--sep);
+}
+
+/* no coloured icon tiles: a glyph sits on the page in ink */
+.lrow-i { background: transparent !important; color: var(--label) !important; }
+.card-head-g { color: var(--label) !important; }
+
+/* ------------------------------------------------------------ controls -- */
+.btn.primary { background: var(--label); color: var(--bg); }
+.btn.primary:active { background: var(--label); opacity: .82; }
+.btn.tinted { background: transparent; box-shadow: inset 0 0 0 1px var(--label); color: var(--label); }
+.chip, .tag { border-radius: 2px; }
+.tag { background: transparent; box-shadow: inset 0 0 0 1px var(--sep); }
+.tag.acc { background: transparent; box-shadow: inset 0 0 0 1px var(--acc); color: var(--acc-ink); }
+.chip.on { background: var(--label); color: var(--bg); }
+.chip.on .dim { color: var(--bg); }
+.iconbtn { border-radius: 2px; }
+.seg, .seg-sel { border-radius: 2px; }
+:root[data-theme] .seg-sel { box-shadow: none; }
+
+/* ------------------------------------------------------------- tab bar -- */
+#tabbar, :root[data-theme="light"] #tabbar {
+  background: var(--bg); border-top: 2px solid var(--rule);
+  -webkit-backdrop-filter: none; backdrop-filter: none; align-items: stretch;
+}
+#tabbar button { justify-content: center; min-height: 48px; font-size: var(--fs-footnote); }
+#tabbar button:not(.start) .tab-ic .icn { display: none; }
+#tabbar button.on { color: var(--label); font-weight: 800; box-shadow: inset 0 3px 0 var(--acc); }
+#tabbar button.start { margin-top: 0; }
+#tabbar button.start .cir {
+  width: 44px; height: 30px; border-radius: 2px; box-shadow: none;
+  background: var(--label); color: var(--bg);
+}
+#tabbar button.start .cir .icn { font-size: 1.125rem; }
+#tabbar button.start span, #tabbar button.start .cir { font-weight: 700; }
+#tabbar button.start span:not(.cir) { color: var(--label); }
+#tabbar button.start.rec .cir { background: var(--acc); color: var(--on-acc); box-shadow: none; }
+#tabbar button.start.rec span:not(.cir) { color: var(--acc-ink); }
+#tabbar button.start.rec .cir::after { content: none; }
+
+/* ---------------------------------------------------------------- home -- */
+.week { gap: 0; }
+.wday { border-radius: 0; border-bottom: 4px solid transparent; }
+.wday.today { border-bottom-color: var(--acc); }
+.wday.today .num { background: none; color: var(--label); font-weight: 800; }
+.wday .dot { border-radius: 0; }
+.today-row {
+  border-radius: 0; background: transparent; border-block: 1px solid var(--sep); padding-inline: 0;
+}
+.today-row .ttl {
+  font-size: 2.25rem; line-height: 1.05; font-weight: 800; font-stretch: 72%; text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------- workout -- */
+.exhd .exname, .exhd > div:not(.row) {
+  font-stretch: 75%; font-weight: 800 !important; text-transform: uppercase;
+  font-size: 1.75rem !important; letter-spacing: 0 !important; line-height: 1.05 !important;
+}
+.setrow .stp { background: transparent; border-radius: 0; border-bottom: 1px solid var(--sep); }
+.setrow .stp .num, .setrow .stp .val input { font-weight: 700; font-stretch: 85%; }
+.setrow .chk { border-radius: 2px; }
+.setrow .n { border-radius: 2px; background: transparent; }
+.btn.pill, .wchip, .giftoggle, .swhint, .iconbtn.whdr-map, .setrow .effcell, .setrow .effcell-stp { border-radius: 2px !important; }
+.setrow .effcell { background: transparent; border-bottom: 1px solid var(--sep); }
+/* a long routine name, or "(in progress)", wraps instead of being cut off at this size */
+.today-row .ttl { display: block; -webkit-line-clamp: unset; line-clamp: unset; height: auto; max-height: none; white-space: normal; overflow: visible; overflow-wrap: break-word; text-wrap: balance; }
