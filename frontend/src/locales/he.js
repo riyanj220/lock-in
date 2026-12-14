@@ -5700,7 +5700,7 @@ export default {
   "White": "לבן",
   "Your own code for this set": "הקוד שלך לסט הזה",
   "Lock In dark": "Lock In כהה",
-  "Signal orange": "Signal orange",
+  "Cobalt": "Cobalt",
   "A model on your network": "מודל ברשת שלך",
   "A paid ChatGPT plan, on the web. Business and Enterprise workspaces decide whether members may add their own.": "מנוי ChatGPT בתשלום, באתר. סביבות Business ו-Enterprise מחליטות אם חברים יכולים להוסיף משלהם.",
   "Add Lock In to the assistant app you already pay for": "הוספת Lock In לאפליקציית העוזר שכבר משלמים עליה",

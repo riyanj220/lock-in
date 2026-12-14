@@ -5700,7 +5700,7 @@ export default {
   "White": "Valkoinen",
   "Your own code for this set": "Oma merkintäsi tälle sarjalle",
   "Lock In dark": "Lock In-tumma",
-  "Signal orange": "Signal orange",
+  "Cobalt": "Cobalt",
   "A model on your network": "Malli verkossasi",
   "A paid ChatGPT plan, on the web. Business and Enterprise workspaces decide whether members may add their own.": "Maksullinen ChatGPT-tilaus verkossa. Business- ja Enterprise-työtilat päättävät, saavatko jäsenet lisätä omiaan.",
   "Add Lock In to the assistant app you already pay for": "Lisää Lock In avustajasovellukseen, josta jo maksat",

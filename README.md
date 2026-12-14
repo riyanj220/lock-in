@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="#install-on-android"><img src="https://img.shields.io/badge/DOWNLOAD_APK-e8490f?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="#install-on-android"><img src="https://img.shields.io/badge/DOWNLOAD_APK-4d8dff?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
   &nbsp;
-  <a href="#run-it-with-docker"><img src="https://img.shields.io/badge/SELF_HOST-141412?style=for-the-badge&logo=docker&logoColor=white" alt="Self host"></a>
+  <a href="#run-it-with-docker"><img src="https://img.shields.io/badge/SELF_HOST-141926?style=for-the-badge&logo=docker&logoColor=white" alt="Self host"></a>
   &nbsp;
-  <a href="https://react.dev/"><img src="https://img.shields.io/badge/BUILT_WITH-REACT-141412?style=for-the-badge&logo=react&logoColor=white" alt="Built with React"></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/BUILT_WITH-REACT-141926?style=for-the-badge&logo=react&logoColor=white" alt="Built with React"></a>
 </p>
 
 <p align="center">
@@ -76,11 +76,11 @@ VITE_DEMO=1 npm run dev
 
 ## Releasing an APK
 
-Set the two signing secrets described in [`apk.yml`](.github/workflows/apk.yml), then push a tag that matches the version in `frontend/package.json` (`-f` replaces the tag of the same name copied from openGym):
+Set the two signing secrets described in [`apk.yml`](.github/workflows/apk.yml), then push a tag that matches the version in `frontend/package.json`:
 
 ```bash
-git tag -f v1.4.7
-git push origin v1.4.7
+git tag v1.4.8
+git push origin v1.4.8
 ```
 
 ## Credits and licence

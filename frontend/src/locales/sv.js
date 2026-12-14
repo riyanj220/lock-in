@@ -5816,7 +5816,7 @@ export default {
   "White": "Vit",
   "Your own code for this set": "Din egen kod för det här setet",
   "Lock In dark": "Lock In mörk",
-  "Signal orange": "Signal orange",
+  "Cobalt": "Cobalt",
   // --- sub-connect-146: Use your subscription (Claude, ChatGPT, Gemini connectors) ---
   "A model on your network": "En modell i ditt nätverk",
   "A paid ChatGPT plan, on the web. Business and Enterprise workspaces decide whether members may add their own.": "En betald ChatGPT-plan, på webben. I Business- och Enterprise-arbetsytor bestämmer arbetsytan om medlemmar får lägga till egna.",

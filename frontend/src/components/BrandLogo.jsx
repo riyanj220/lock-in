@@ -18,7 +18,7 @@ export function BrandMark({ height = 24, color = 'currentColor', className, styl
 export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style }) {
   return (
     <Tag className={('wordmark ' + className).trim()} dir="ltr" style={{ fontSize: size * .72, whiteSpace: 'nowrap', ...style }}>
-      Lock In
+      Lock <b>In</b>
     </Tag>
   )
 }

@@ -5705,7 +5705,7 @@ export default {
   "White": "ホワイト",
   "Your own code for this set": "このセット用のあなた独自のコード",
   "Lock In dark": "Lock In ダーク",
-  "Signal orange": "Signal orange",
+  "Cobalt": "Cobalt",
   "A model on your network": "ネットワーク上のモデル",
   "A paid ChatGPT plan, on the web. Business and Enterprise workspaces decide whether members may add their own.": "Web版ChatGPTの有料プラン。BusinessとEnterpriseのワークスペースでは、メンバーが独自に追加できるかどうかを管理者が決めます。",
   "Add Lock In to the assistant app you already pay for": "すでに契約しているアシスタントアプリにLock Inを追加",

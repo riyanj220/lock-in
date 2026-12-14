@@ -2,8 +2,8 @@
   <!-- App-icon source == the PWA icon (public/icon-512.png), geometry traced 1:1 so the
        native app, the home-screen PWA and the website favicon all show the same icon.
        Generate platform icons + splash via `npx @capacitor/assets generate` — docs/MOBILE.md. -->
-  <rect width="512" height="512" fill="#141412"/>
-  <g fill="#f4f3ee">
+  <rect width="512" height="512" fill="#05070c"/>
+  <g fill="#4d8dff">
     <rect x="88" y="160" width="60" height="192"/>
     <rect x="172" y="196" width="36" height="120"/>
     <rect x="208" y="238" width="96" height="36"/>

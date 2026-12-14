@@ -1,0 +1,51 @@
+/* Lock In "Cobalt": the app's own layout, made ours with a cobalt accent on a blue-black ramp,
+   squircles where there were circles and a little more round on the cards. Loaded after index.css
+   and only overrides it. A brand skin is the token blocks below: swap them and the app follows. */
+
+:root {
+  --bg: #05070c;
+  --bg-el: #0c0f17;
+  --surface: #141926;
+  --surface-2: #212838;
+  --surface-3: #2f374a;
+  --surface-raised: #212838;
+  --r-card: 20px;
+  --card-edge: rgba(255,255,255,.07);
+}
+:root[data-theme="light"] {
+  --bg: #eef1f8;
+  --bg-el: #f6f8fc;
+  --surface: #ffffff;
+  --surface-2: #e8ecf5;
+  --surface-3: #dde3ef;
+  --surface-raised: #ffffff;
+  --card-edge: rgba(20,32,70,.07);
+}
+
+/* the brand accent, which also means "done" */
+:root[data-accent="brand"] {
+  --acc: #4d8dff; --acc-2: #2f6fe0; --on-acc: #04102b; --green: #4d8dff; --on-green: #04102b;
+  --acc-ink: #6ea3ff; --green-ink: #6ea3ff; --win-ink: #6ea3ff; --knob-ring: transparent;
+}
+:root[data-theme="light"][data-accent="brand"] {
+  --acc: #2563d9; --acc-2: #1d4fb0; --on-acc: #ffffff; --green: #2563d9; --on-green: #ffffff;
+  --acc-ink: #1c56c4; --green-ink: #1c56c4; --win-ink: #1c56c4;
+}
+
+/* the name: "Lock" in the text colour, "In" in the accent */
+.wordmark { font-weight: 800; letter-spacing: -.02em; }
+.wordmark b { color: var(--acc); font-weight: inherit; }
+
+.card { box-shadow: inset 0 0 0 1px var(--card-edge); }
+
+/* today's workout is its own card */
+.today-row { background: var(--acc-soft); box-shadow: inset 0 0 0 1px var(--acc-line); border-radius: 16px; }
+.today-row:active { background: var(--surface-3); }
+
+/* squircles */
+.wday.today .num { border-radius: 11px; }
+#tabbar button.start .cir { border-radius: 18px; }
+#tabbar button.start.rec .cir::after { border-radius: 18px; }
+.setrow .chk { border-radius: 10px; }
+.btn.pill { border-radius: 14px; }
+.wchip { border-radius: 11px; }

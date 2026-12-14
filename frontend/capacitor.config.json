@@ -2,7 +2,7 @@
   "appId": "io.github.riyanj220.lockin",
   "appName": "Lock In",
   "webDir": "dist",
-  "backgroundColor": "#f4f3ee",
+  "backgroundColor": "#05070c",
   "android": {
     "allowMixedContent": true
   },
@@ -14,7 +14,7 @@
       "launchShowDuration": 8000,
       "launchAutoHide": true,
       "launchFadeOutDuration": 180,
-      "backgroundColor": "#f4f3ee",
+      "backgroundColor": "#05070c",
       "showSpinner": false
     }
   }

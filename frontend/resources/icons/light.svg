@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
   <!-- openGym app icon "light", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
-  <rect width="512" height="512" fill="#f4f3ee"/>
-  <g fill="#141412">
+  <rect width="512" height="512" fill="#eef1f8"/>
+  <g fill="#2563d9">
     <rect x="88" y="160" width="60" height="192"/>
     <rect x="172" y="196" width="36" height="120"/>
     <rect x="208" y="238" width="96" height="36"/>
