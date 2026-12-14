@@ -1,8 +1,8 @@
 {
-  "appId": "ch.duartesantos.opengym",
-  "appName": "openGym",
+  "appId": "io.github.riyanj220.lockin",
+  "appName": "Lock In",
   "webDir": "dist",
-  "backgroundColor": "#0c0e12",
+  "backgroundColor": "#f4f3ee",
   "android": {
     "allowMixedContent": true
   },
@@ -14,7 +14,7 @@
       "launchShowDuration": 8000,
       "launchAutoHide": true,
       "launchFadeOutDuration": 180,
-      "backgroundColor": "#0c0e12",
+      "backgroundColor": "#f4f3ee",
       "showSpinner": false
     }
   }
