@@ -76,10 +76,10 @@ VITE_DEMO=1 npm run dev
 
 ## Releasing an APK
 
-Set the two signing secrets described in [`apk.yml`](.github/workflows/apk.yml), then push a tag that matches the version in `frontend/package.json`:
+Set the two signing secrets described in [`apk.yml`](.github/workflows/apk.yml), then push a tag that matches the version in `frontend/package.json` (`-f` replaces the tag of the same name copied from openGym):
 
 ```bash
-git tag v1.4.7
+git tag -f v1.4.7
 git push origin v1.4.7
 ```
 
