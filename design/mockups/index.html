@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock In: design directions</title>
+<!-- Fonts load from Google Fonts for these mockups only. The app will ship its own copies. -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#8f8f8b;color:#111;font:15px/1.4 system-ui,sans-serif;padding:24px}
+section{margin:0 auto 48px;max-width:780px}
+section>h2{font-size:18px;color:#000}
+section>p{margin:2px 0 14px;color:#141414}
+.pair{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+.phone{width:360px;height:760px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--body);font-variant-numeric:tabular-nums}
+.body{flex:1;overflow:hidden;padding:0 20px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mid{align-items:center}
+.muted{color:var(--mute)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(4,1fr);height:60px;flex:none}
+nav span{display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute)}
+nav span.on{color:var(--ink);font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+table{width:100%;border-collapse:collapse;text-align:right}
+th{font-weight:500;font-size:11px;color:var(--mute);padding:0 0 6px}
+th:first-child,td:first-child{text-align:left}
+
+/* A: Logbook */
+.a{--bg:#f4f3ee;--ink:#141412;--mute:#66655f;--line:#141412;--soft:#d6d4cb;--acc:#e8490f;--body:'Archivo',sans-serif}
+.a .mark{font-stretch:125%;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.a header{padding:22px 20px 12px;border-bottom:2px solid var(--line);margin-bottom:0}
+.a .week{border-bottom:1px solid var(--line);margin:0 -20px;padding:0 8px}
+.a .week div{padding:10px 0 8px;font-size:11px;color:var(--mute);border-bottom:4px solid transparent}
+.a .week b{display:block;font-size:17px;color:var(--ink);font-weight:500}
+.a .week .now{border-color:var(--acc)}
+.a h1{font-stretch:72%;font-weight:800;font-size:68px;line-height:.92;text-transform:uppercase;margin:22px 0 8px}
+.a ol{list-style:none;border-top:1px solid var(--line);margin-top:16px}
+.a li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--soft)}
+.a .go{display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--ink);color:var(--bg);height:56px;padding:0 18px;margin-top:18px;font-weight:600}
+.a .note{margin-top:18px;padding-left:12px;border-left:4px solid var(--acc);font-size:14px}
+.a nav{border-top:2px solid var(--line)}
+.a h3{font-stretch:75%;font-weight:800;font-size:38px;line-height:1;text-transform:uppercase;margin:18px 0 8px}
+.a .sets{margin-top:18px;border-top:2px solid var(--line);padding-top:10px}
+.a td{border-top:1px solid var(--soft);height:58px;font-size:28px;font-stretch:80%;font-weight:600}
+.a td:first-child{font-size:14px;font-weight:400;color:var(--mute)}
+.a td:last-child{width:52px}
+.a .chk{display:inline-block;width:28px;height:28px;border:2px solid var(--ink);vertical-align:middle}
+.a .chk.done{background:var(--acc);border-color:var(--acc)}
+.a .rest{background:var(--ink);color:var(--bg);padding:14px 20px;flex:none}
+.a .rest b{font-size:44px;font-stretch:75%;line-height:1}
+
+/* B: Rack */
+.b{--bg:#121314;--ink:#ecebe6;--mute:#92938e;--line:#2d2f31;--acc:#ffc400;--body:'Barlow',sans-serif}
+.b .num,.b h1,.b h3,.b .mark{font-family:'Barlow Condensed',sans-serif}
+.b .mark{font-weight:700;font-size:22px;letter-spacing:.14em}
+.b header{padding:20px 20px 14px}
+.b .week{gap:3px;margin-bottom:20px}
+.b .week div{background:#1c1e1f;padding:8px 0;font-size:11px;color:var(--mute)}
+.b .week b{display:block;font:600 20px 'Barlow Condensed';color:var(--ink)}
+.b .week .now{background:var(--acc);color:#111}
+.b .week .now b{color:#111}
+.b h1{font-size:54px;font-weight:700;line-height:1}
+.b .stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin:16px 0}
+.b .stats div{padding:12px 0;font-size:12px;color:var(--mute)}
+.b .stats b{display:block;font:600 30px 'Barlow Condensed';color:var(--ink)}
+.b li{list-style:none;display:flex;justify-content:space-between;padding:9px 0}
+.b .go{width:100%;height:60px;background:var(--acc);color:#111;font:700 22px 'Barlow Condensed';letter-spacing:.08em;margin-top:16px}
+.b nav{border-top:1px solid var(--line)}
+.b nav span.on{box-shadow:inset 0 3px var(--acc)}
+.b .bar{display:flex;gap:3px;margin:4px 0 18px}
+.b .bar i{flex:1;height:5px;background:var(--line)}
+.b .bar i.on{background:var(--acc)}
+.b h3{font-size:36px;font-weight:600;line-height:1.02;margin-bottom:6px}
+.b .big{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:18px 0 3px}
+.b .big div{background:#1c1e1f;text-align:center;padding:12px 0}
+.b .big b{display:block;font:700 76px/1 'Barlow Condensed'}
+.b .big .step{display:flex;justify-content:space-around;margin-top:6px}
+.b .step button{width:56px;height:44px;border:1px solid var(--line);font-size:22px}
+.b .log{width:100%;height:60px;background:var(--ink);color:#111;font:700 22px 'Barlow Condensed';letter-spacing:.08em}
+.b td{border-top:1px solid var(--line);height:38px;font:600 20px 'Barlow Condensed'}
+.b .rest{border-top:3px solid var(--acc);padding:10px 20px;flex:none}
+
+/* C: Studio */
+.c{--bg:#ebe7df;--ink:#1f2421;--mute:#5f655f;--line:#cbc5b8;--acc:#1f4d3a;--body:'Instrument Sans',sans-serif}
+.c .mark{font-weight:600;font-size:15px;letter-spacing:.32em}
+.c header{padding:26px 28px 8px}
+.c .body{padding:0 28px}
+.c h1,.c h3,.c .serif{font-family:'Newsreader',serif;font-weight:400}
+.c h1{font-size:50px;line-height:1.04;margin:30px 0 10px;letter-spacing:-.01em}
+.c .week{margin:28px 0;padding:14px 0;border-block:1px solid var(--line)}
+.c .week div{font-size:11px;color:var(--mute)}
+.c .week b{display:inline-block;width:32px;height:32px;line-height:32px;margin-top:4px;border-radius:50%;font-weight:500;font-size:15px;color:var(--ink)}
+.c .week .now b{background:var(--acc);color:#fff}
+.c .go{width:100%;height:54px;border-radius:27px;background:var(--acc);color:#fff;font-weight:500;margin-top:22px}
+.c .quiet{margin-top:26px;font:400 20px/1.35 'Newsreader',serif}
+.c nav{border-top:1px solid var(--line);padding:0 8px}
+.c h3{font-size:36px;line-height:1.08;margin:24px 0 8px}
+.c .set{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);height:66px}
+.c .set .v{font:400 30px 'Newsreader',serif}
+.c .set .v small{font:400 13px 'Instrument Sans';color:var(--mute);margin:0 8px 0 3px}
+.c .dot{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink)}
+.c .dot.done{background:var(--acc);border-color:var(--acc)}
+.c .rest{margin:0 16px 14px;padding:12px 22px;border-radius:40px;background:var(--ink);color:#f4f1ea;flex:none}
+</style>
+</head>
+<body>
+
+<section id="a">
+<h2>A. Logbook</h2>
+<p>Ink on paper, signal orange. Reads like a training diary. Light theme first.</p>
+<div class="pair">
+  <div class="phone a">
+    <header class="row"><span class="mark">LOCK IN</span><span class="muted">Mon 14 Dec</span></header>
+    <div class="body">
+      <div class="week"><div class="now">Mon<b>14</b></div><div>Tue<b>15</b></div><div>Wed<b>16</b></div><div>Thu<b>17</b></div><div>Fri<b>18</b></div><div>Sat<b>19</b></div><div>Sun<b>20</b></div></div>
+      <h1>Push<br>day</h1>
+      <p class="muted">5 exercises, 17 sets, about 55 min</p>
+      <ol><li><span>Bench press</span><span>4 × 8</span></li><li><span>Overhead press</span><span>4 × 8</span></li><li><span>Incline dumbbell press</span><span>3 × 10</span></li><li><span>Lateral raise</span><span>3 × 15</span></li><li><span>Triceps pushdown</span><span>3 × 12</span></li></ol>
+      <button class="go"><span>Start workout</span><span>→</span></button>
+      <p class="note">Chest has had no work in 7 days. Today covers it.</p>
+    </div>
+    <nav><span class="on">Today</span><span>Plan</span><span>Stats</span><span>Exercises</span></nav>
+  </div>
+
+  <div class="phone a">
+    <header class="row"><span class="muted">Push day, 12:40</span><b>Finish</b></header>
+    <div class="body">
+      <p class="muted" style="margin-top:16px">Exercise 1 of 5</p>
+      <h3>Barbell bench press</h3>
+      <p class="muted">Last week: 62.5 kg, 8 8 8 8</p>
+      <p class="note">Every rep last time. Add 2.5 kg.</p>
+      <div class="sets">
+        <table><tr><th>Set</th><th>kg</th><th>Reps</th><th>RIR</th><th></th></tr>
+          <tr><td>1</td><td>65</td><td>8</td><td>3</td><td><span class="chk done"></span></td></tr>
+          <tr><td>2</td><td>65</td><td>8</td><td>2</td><td><span class="chk done"></span></td></tr>
+          <tr><td>3</td><td>65</td><td>8</td><td class="muted">–</td><td><span class="chk"></span></td></tr>
+          <tr><td>4</td><td>65</td><td>8</td><td class="muted">–</td><td><span class="chk"></span></td></tr></table>
+      </div>
+      <p style="margin-top:14px;font-weight:600">+ Add set</p>
+    </div>
+    <div class="rest row mid"><div><b>1:23</b><br><small>Rest</small></div><span>−15s</span><span>+15s</span><b style="font-size:20px">Skip</b></div>
+  </div>
+</div>
+</section>
+
+<section id="b">
+<h2>B. Rack</h2>
+<p>Charcoal and plate yellow, very large numbers. Built to read from arm's length. Dark theme first.</p>
+<div class="pair">
+  <div class="phone b">
+    <header class="row"><span class="mark">LOCK IN</span><span class="muted">Mon 14 Dec</span></header>
+    <div class="body">
+      <div class="week"><div class="now">Mon<b>14</b></div><div>Tue<b>15</b></div><div>Wed<b>16</b></div><div>Thu<b>17</b></div><div>Fri<b>18</b></div><div>Sat<b>19</b></div><div>Sun<b>20</b></div></div>
+      <p class="muted">Today</p>
+      <h1>PUSH DAY</h1>
+      <div class="stats"><div>Sets<b>17</b></div><div>Last volume<b>10.8 t</b></div><div>Week streak<b>13</b></div></div>
+      <ul><li><span>Bench press</span><span class="muted">4 × 8 at 65 kg</span></li><li><span>Overhead press</span><span class="muted">4 × 8 at 40 kg</span></li><li><span>Incline dumbbell press</span><span class="muted">3 × 10 at 24 kg</span></li><li><span>Lateral raise</span><span class="muted">3 × 15 at 10 kg</span></li><li><span>Triceps pushdown</span><span class="muted">3 × 12 at 30 kg</span></li></ul>
+      <button class="go">START WORKOUT</button>
+    </div>
+    <nav><span class="on">Today</span><span>Plan</span><span>Stats</span><span>Exercises</span></nav>
+  </div>
+
+  <div class="phone b">
+    <header class="row"><span class="muted">Push day, 12:40</span><b>Finish</b></header>
+    <div class="body">
+      <div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h3>BARBELL BENCH PRESS</h3>
+      <p class="muted">Set 3 of 4. Up 2.5 kg from last week.</p>
+      <div class="big">
+        <div><span class="muted">kg</span><b>65</b><span class="step"><button>−</button><button>+</button></span></div>
+        <div><span class="muted">reps</span><b>8</b><span class="step"><button>−</button><button>+</button></span></div>
+      </div>
+      <button class="log">LOG SET</button>
+      <table style="margin-top:18px"><tr><th>Set</th><th>kg</th><th>Reps</th><th>RIR</th></tr>
+        <tr><td>1</td><td>65</td><td>8</td><td>3</td></tr><tr><td>2</td><td>65</td><td>8</td><td>2</td></tr></table>
+    </div>
+    <div class="rest row mid"><div><b class="num" style="font-size:44px">1:23</b> <span class="muted">rest</span></div><span>−15s</span><span>+15s</span><b>Skip</b></div>
+  </div>
+</div>
+</section>
+
+<section id="c">
+<h2>C. Studio</h2>
+<p>Stone and deep green, serif headings, lots of room. Suits boutique studios and coaching brands.</p>
+<div class="pair">
+  <div class="phone c">
+    <header class="row"><span class="mark">LOCK IN</span><span class="muted">14 December</span></header>
+    <div class="body">
+      <h1>Today is<br>push day.</h1>
+      <p class="muted">Five exercises, about 55 minutes.</p>
+      <button class="go">Begin session</button>
+      <div class="week"><div class="now">Mon<br><b>14</b></div><div>Tue<br><b>15</b></div><div>Wed<br><b>16</b></div><div>Thu<br><b>17</b></div><div>Fri<br><b>18</b></div><div>Sat<br><b>19</b></div><div>Sun<br><b>20</b></div></div>
+      <div class="row"><span class="muted">Last week</span><span>3 workouts, 32.4 t</span></div>
+      <div class="row" style="margin-top:10px"><span class="muted">Body weight</span><span>78.0 kg, down 0.3</span></div>
+      <p class="quiet">Your chest has had a week off. Today brings it back.</p>
+    </div>
+    <nav><span class="on">Today</span><span>Plan</span><span>Stats</span><span>Exercises</span></nav>
+  </div>
+
+  <div class="phone c">
+    <header class="row"><span class="muted">Push day, 1 of 5</span><b style="font-weight:600">Finish</b></header>
+    <div class="body">
+      <h3>Barbell bench press</h3>
+      <p class="muted">Last week you did every rep at 62.5 kg, so today adds 2.5.</p>
+      <div style="margin-top:22px">
+        <div class="set"><span class="muted">1</span><span class="v">65<small>kg</small>8<small>reps</small></span><span class="dot done"></span></div>
+        <div class="set"><span class="muted">2</span><span class="v">65<small>kg</small>8<small>reps</small></span><span class="dot done"></span></div>
+        <div class="set"><span class="muted">3</span><span class="v">65<small>kg</small>8<small>reps</small></span><span class="dot"></span></div>
+        <div class="set"><span class="muted">4</span><span class="v">65<small>kg</small>8<small>reps</small></span><span class="dot"></span></div>
+      </div>
+      <p style="margin-top:14px;color:var(--acc);font-weight:600">Add a set</p>
+    </div>
+    <div class="rest row mid"><span class="serif" style="font-size:32px">1:23</span><span>−15s</span><span>+15s</span><b>Skip</b></div>
+  </div>
+</div>
+</section>
+</body>
+</html>
