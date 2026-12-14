@@ -318,7 +318,7 @@ describe('parseHevyRoutines', () => {
     ],
   }
 
-  it('builds openGym routine configs from Hevy sets', () => {
+  it('builds Lock In routine configs from Hevy sets', () => {
     const parsed = parseHevyRoutines([ROUTINE], TEMPLATES, { unit: 'kg' })
     expect(parsed.routines).toHaveLength(1)
     expect(parsed.routines[0].name).toBe('Oberkörper 2')

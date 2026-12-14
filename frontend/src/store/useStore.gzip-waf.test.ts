@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 
 /* A firewall in front of the server (ModSecurity or CrowdSec with the OWASP core rules, rule 920450)
-   can refuse any request with a Content-Encoding header: a 403 with its own page, not openGym's
+   can refuse any request with a Content-Encoding header: a 403 with its own page, not Lock In's
    JSON (#1947). The gzipped sync push then never got through and the app said the server could not
-   be reached. Such a 403 gets the push plain at once, and plain for the rest of the run. openGym's
+   be reached. Such a 403 gets the push plain at once, and plain for the rest of the run. Lock In's
    own 403 (its JSON `error`) is a real refusal and is not retried. Own file: the plain switch lasts
    the whole run, so it cannot share a store with the gzip tests in useStore.gzip-push.test.jsx. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -29,7 +29,7 @@ afterEach(() => { localStorage.clear(); useStore.setState({ S: clone(DEF), user:
 
 describe('sync push behind a firewall that refuses Content-Encoding', () => {
   // One test: the store remembers a refusal for the run, so two tests would depend on their order.
-  it("openGym's own 403 is not retried plain; one that is not gets it plain, and plain after that", async () => {
+  it("Lock In's own 403 is not retried plain; one that is not gets it plain, and plain after that", async () => {
     signedIn()
     api.mockRejectedValueOnce(forbidden({ error: 'forbidden' }))
     await useStore.getState().pushState()

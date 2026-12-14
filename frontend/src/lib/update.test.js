@@ -5,7 +5,7 @@ import { checkForUpdate, sha256, resetUpdateCheck, fetchChecksum, pickApk, APK_V
 // In the test environment vitest applies the same define, so it's available here.
 
 describe('updateRepo', () => {
-  it('is openGym\'s own repository, or the one the build names (a fork\'s)', () => {
+  it('is Lock In\'s own repository, or the one the build names (a fork\'s)', () => {
     expect(updateRepo({})).toBe('DuarteSantos8/openGym')
     expect(updateRepo({ VITE_UPDATE_REPO: 'someone/openGym' })).toBe('someone/openGym')
   })

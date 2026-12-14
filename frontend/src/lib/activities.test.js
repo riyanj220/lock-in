@@ -76,7 +76,7 @@ describe('activities: from the health store', () => {
   it('takes a run from Strava, with its day and minutes', () => {
     expect(activityFromHealth(rec, {}, 'hc', now)).toMatchObject({ d: '2026-11-02', sport: 'run', min: 42, src: 'hc' })
   })
-  it('skips openGym\'s own, strength, gym cardio, walks, short ones and the future', () => {
+  it('skips Lock In\'s own, strength, gym cardio, walks, short ones and the future', () => {
     expect(isOwnRecord({ origin: 'ch.duartesantos.opengym' })).toBe(true)
     expect(isOwnRecord({ origin: 'ch.opengym.app.watchkitapp' })).toBe(true)
     expect(isOwnRecord({ clientId: 'opengym-w-1' })).toBe(true)
@@ -112,13 +112,13 @@ describe('activities: imports', () => {
     expect(hkSportName('HKWorkoutActivityTypeSoccer')).toBe('football')
     expect(hkSportName('HKWorkoutActivityTypeSomethingNew')).toBe('other')
   })
-  it('reads the runs and matches of an Apple Health export, and skips openGym, strength and walks', () => {
+  it('reads the runs and matches of an Apple Health export, and skips Lock In, strength and walks', () => {
     const xml = `<?xml version="1.0"?><HealthData>
       <Workout workoutActivityType="HKWorkoutActivityTypeRunning" duration="42.5" durationUnit="min" totalDistance="8.2" totalDistanceUnit="km" sourceName="Strava" startDate="2026-10-05 07:00:00 +0200" endDate="2026-10-05 07:42:30 +0200"><MetadataEntry key="x" value="y"/></Workout>
       <Workout workoutActivityType="HKWorkoutActivityTypeTennis" duration="1.5" durationUnit="hr" sourceName="Watch" startDate="2026-10-06 18:00:00 +0200" endDate="2026-10-06 19:30:00 +0200"/>
-      <Workout workoutActivityType="HKWorkoutActivityTypeTraditionalStrengthTraining" duration="60" durationUnit="min" sourceName="openGym" startDate="2026-10-07 18:00:00 +0200"/>
+      <Workout workoutActivityType="HKWorkoutActivityTypeTraditionalStrengthTraining" duration="60" durationUnit="min" sourceName="Lock In" startDate="2026-10-07 18:00:00 +0200"/>
       <Workout workoutActivityType="HKWorkoutActivityTypeWalking" duration="30" durationUnit="min" sourceName="Watch" startDate="2026-10-08 12:00:00 +0200"/>
-      <Workout workoutActivityType="HKWorkoutActivityTypeSoccer" duration="90" durationUnit="min" sourceName="openGym" startDate="2026-10-09 12:00:00 +0200"/>
+      <Workout workoutActivityType="HKWorkoutActivityTypeSoccer" duration="90" durationUnit="min" sourceName="Lock In" startDate="2026-10-09 12:00:00 +0200"/>
     </HealthData>`
     const list = activitiesFromHealthExport(xml)
     expect(list.map(a => [a.d, a.sport, a.min, a.km ?? null])).toEqual([['2026-10-05', 'run', 43, 8.2], ['2026-10-06', 'racket', 90, null]])
@@ -174,7 +174,7 @@ describe('activities: a Strava archive', () => {
       '4,"Nov 4, 2026, 7:00:00 AM",Zwift,Virtual Ride,,1,1,1,3600,30000',
       '5,"Nov 5, 2026, 7:00:00 AM",Padel with Tom,Workout,,1,1,1,3600,0',
       '6,"Nov 6, 2026, 7:00:00 AM",Jog,Run,,1,1,1,120,400',
-      '7,"Nov 7, 2026, 7:00:00 AM",Push,Run,Logged with openGym,1,1,1,3600,0',
+      '7,"Nov 7, 2026, 7:00:00 AM",Push,Run,Logged with Lock In,1,1,1,3600,0',
       '8,"Nov 8, 2026, 7:00:00 AM",Crag day,Rock Climbing,,1,1,1,7200,0',
     ))
     expect(got.map(a => a.sport)).toEqual(['ride', 'racket', 'climb'])

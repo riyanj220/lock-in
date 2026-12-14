@@ -48,7 +48,7 @@ export const SPECIAL = { kind: 'special' }
 
 /* The presents (v1.4.6): every Saturday before Christmas a door holds one instead of its usual
    thing. In 2026 those are the 5th, 12th and 19th:
-     nutrition  openGym's sister app, openNutrition, to have a look at
+     nutrition  Lock In's sister app, openNutrition, to have a look at
      icon       the Christmas app icon, only for whoever opened this door in December 2026, kept
                 for good (S.prizes, lib/prizes.js)
      flame      the festive flame for the streak
